@@ -1,0 +1,29 @@
+feeds:
+  - name: "OilPrice"
+    url: "https://oilprice.com/rss/main"
+  - name: "Bloomberg Markets"
+    url: "https://feeds.bloomberg.com/markets/news.rss"
+  - name: "FT Commodities"
+    url: "https://www.ft.com/commodities?format=rss"
+  - name: "CNBC Commodities"
+    url: "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+  - name: "Investing.com Commodities"
+    url: "https://www.investing.com/rss/news_11.rss"
+  - name: "MarketWatch"
+    url: "https://feeds.marketwatch.com/marketwatch/topstories/"
+
+schedule:
+  digest_hour: 8
+  digest_minute: 0
+  timezone: "Europe/Moscow"
+
+summarizer:
+  refine_model: "claude-haiku-4.5"
+  final_model: "claude-sonnet-4"
+  max_articles_per_digest: 30
+  language: "ru"
+  api_base_url: "https://api.aitunnel.ru"
+
+storage:
+  sqlite_path: "./data/articles.db"
+  chroma_path: "./data/chroma"
